@@ -1,0 +1,52 @@
+@layer components {
+  .c-greeting {
+    font-size: var(--step-0);
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    color: var(--color-ink-soft);
+    text-indent: 0.22em;
+  }
+
+  .c-clock {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    font-size: var(--step-5);
+    font-weight: 200;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+    text-indent: -0.045em;
+  }
+
+  .c-clock__seconds {
+    margin-inline-start: 0.7em;
+    font-size: 0.19em;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-faint);
+  }
+
+  .c-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    color: var(--color-ink-soft);
+  }
+
+  .c-date__sep {
+    color: var(--color-ink-faint);
+  }
+
+  .c-date__lunar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-ink-faint);
+  }
+}

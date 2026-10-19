@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-scene="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>扉页 · 起始页</title>
+  <meta name="description" content="一个安静、克制的浏览器起始页：时间、搜索、金句、常用路径与一页便笺。">
+  <meta name="theme-color" content="#eff5f4">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="icon" href="favicon.ico?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>
+    // 在首屏绘制前应用背景场景，避免浅色闪屏。
+    (function () {
+      try {
+        var saved = JSON.parse(window.localStorage.getItem("feiye:v1:settings") || "{}");
+        var hour = new Date().getHours();
+        var auto = hour >= 5 && hour < 8 ? "dawn"
+          : hour >= 8 && hour < 16 ? "day"
+          : hour >= 16 && hour < 19 ? "dusk"
+          : "night";
+        var scene = saved.scene && saved.scene !== "auto" ? saved.scene : auto;
+        if (scene === "custom" && !saved.customImage) scene = auto;
+        document.documentElement.dataset.scene = scene;
+      } catch (error) {
+        document.documentElement.dataset.scene = "day";
+      }
+    }());
+  </script>
+</head>
+<body>
+  <h1 class="u-visually-hidden">扉页 起始页</h1>
+  <noscript><p class="c-notice">请启用 JavaScript 以显示时间、搜索与常用路径。</p></noscript>
+
+  <div class="c-scene" aria-hidden="true">
+    <div class="c-scene__photo"></div>
+    <div class="c-scene__wash"></div>
+    <div class="c-scene__veil"></div>
+    <div class="c-scene__grain"></div>
+  </div>
+
+  <div class="o-shell">
+    <header class="c-topbar">
+      <a class="c-brand" href="./" aria-label="扉页起始页">
+        <span class="c-brand__mark" aria-hidden="true"></span>
+        <span class="c-brand__name">扉页</span>
+      </a>
+
+      <div class="c-topbar__actions">
+        <button class="c-icon-button" type="button" popovertarget="notes-panel" aria-label="打开便笺" aria-controls="notes-panel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M14.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V7.5z"/>
+            <path d="M14.5 3.5v4h4"/>
+            <path d="M9 12h6M9 16h4"/>
+          </svg>
+        </button>
+        <button class="c-icon-button" type="button" data-open-settings aria-label="打开设置" aria-haspopup="dialog" aria-controls="settings-dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 7h9M17 7h3M4 17h3M11 17h9"/>
+            <circle cx="15" cy="7" r="2"/>
+            <circle cx="9" cy="17" r="2"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="o-hero" id="main">
+      <div class="o-hero__intro">
+        <p class="c-greeting" data-greeting>你好</p>
+
+        <time class="c-clock" data-clock datetime="">
+          <span class="c-clock__time" data-clock-time aria-hidden="true">--:--</span>
+          <span class="c-clock__seconds" data-clock-seconds aria-hidden="true">--</span>
+          <span class="u-visually-hidden" data-clock-label>当前时间</span>
+        </time>
+
+        <p class="c-date">
+          <span data-date>--月--日</span>
+          <span class="c-date__sep" aria-hidden="true">·</span>
+          <span data-weekday>星期-</span>
+          <span class="c-date__lunar" data-lunar-wrap>
+            <span class="c-date__sep" aria-hidden="true">·</span>
+            <span data-lunar></span>
+          </span>
+        </p>
+      </div>
+
+      <div class="o-hero__tools">
+        <form class="c-search" data-search role="search" novalidate action="https://www.bing.com/search" method="get">
+          <div class="c-search__engine">
+            <button class="c-search__engine-button" type="button" data-engine-button aria-haspopup="menu" aria-expanded="false" aria-label="切换搜索引擎">
+              <span class="c-search__engine-mark" data-engine-mark>B</span>
+              <svg class="c-search__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="c-search__engine-menu c-menu" data-engine-menu role="menu" aria-label="搜索引擎"></div>
+          </div>
+
+          <label class="u-visually-hidden" for="search-input">搜索或输入网址</label>
+          <input class="c-search__input" id="search-input" data-search-input type="search" name="q" placeholder="在必应中搜索，或输入网址" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+
+          <kbd class="c-search__hint" aria-hidden="true">/</kbd>
+
+          <button class="c-search__submit" type="submit" aria-label="开始搜索">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </form>
+
+        <nav class="c-dock" aria-label="常用路径" data-dock>
+          <button class="c-dock__toggle" type="button" data-dock-toggle aria-expanded="false" aria-controls="dock-panel">
+            <svg class="c-dock__chevron" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+            <span>常用路径</span>
+          </button>
+
+          <div class="c-dock__panel" id="dock-panel" data-dock-panel>
+            <ul class="c-shortcuts__list" data-shortcut-list></ul>
+          </div>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="c-footer">
+      <p class="c-hint">
+        <kbd>/</kbd><span>搜索</span>
+        <span class="c-hint__sep" aria-hidden="true">·</span>
+        <kbd>Esc</kbd><span>关闭面板</span>
+      </p>
+
+      <button class="c-quote-card" type="button" data-quote-card hidden>
+        <span class="c-quote-card__surface" aria-hidden="true"></span>
+        <span class="c-quote-card__line">
+          <span class="c-quote-card__text" data-quote-text></span>
+          <span class="c-quote-card__source" data-quote-source></span>
+        </span>
+        <span class="c-quote-card__hint">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="6.2"/>
+            <path d="M15.6 15.6L20 20"/>
+          </svg>
+          <span>点击以搜索</span>
+        </span>
+      </button>
+    </footer>
+  </div>
+
+  <dialog class="c-drawer" id="settings-dialog" aria-labelledby="settings-title">
+    <div class="c-drawer__layout">
+      <header class="c-drawer__header">
+        <div class="c-drawer__heading">
+          <p class="c-eyebrow">偏好</p>
+          <h2 class="c-drawer__title" id="settings-title">设置</h2>
+        </div>
+        <button class="c-icon-button" type="button" data-close-settings aria-label="关闭设置">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="c-drawer__body">
+        <section class="c-field">
+          <h3 class="c-field__title">问候</h3>
+          <label class="c-label" for="settings-name">昵称</label>
+          <input class="c-input" id="settings-name" name="name" type="text" maxlength="20" autocomplete="nickname" placeholder="留空则只显示问候语">
+          <p class="c-field__hint">会出现在「晚上好，……」中。</p>
+        </section>
+
+        <section class="c-field">
+          <h3 class="c-field__title">搜索</h3>
+          <p class="c-label" id="engine-label">默认搜索引擎</p>
+          <div class="c-dropdown" data-engine-dropdown>
+            <button class="c-dropdown__trigger" type="button" data-engine-trigger aria-haspopup="menu" aria-expanded="false" aria-labelledby="engine-label engine-value">
+              <span class="c-dropdown__value" id="engine-value" data-engine-value>必应</span>
+              <svg class="c-dropdown__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="c-dropdown__menu c-menu" data-settings-engine-menu role="menu" aria-labelledby="engine-label" popover="manual"></div>
+          </div>
+
+          <div class="c-engine-form" data-engine-form role="group" aria-labelledby="engine-form-title" inert>
+            <div class="c-engine-form__inner">
+              <p class="c-label" id="engine-form-title">新增搜索引擎</p>
+              <p class="c-field__hint">搜索地址中用 <code>{query}</code> 表示搜索词的位置。</p>
+              <label class="c-label" for="engine-name">名称</label>
+              <input class="c-input" id="engine-name" type="text" maxlength="20" autocomplete="off" placeholder="例如：维基百科">
+              <label class="c-label" for="engine-url">搜索地址</label>
+              <input class="c-input" id="engine-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/?q={query}">
+              <p class="c-field__error" id="engine-error" role="alert" hidden></p>
+              <div class="c-engine-form__actions">
+                <button class="c-button c-button--quiet" type="button" data-cancel-engine>取消</button>
+                <button class="c-button c-button--primary" type="button" data-save-engine>添加</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="c-field">
+          <h3 class="c-field__title">背景</h3>
+          <div class="c-scene-grid" role="radiogroup" aria-label="背景场景">
+            <label class="c-scene-option">
+              <input class="u-visually-hidden" type="radio" name="scene" value="auto">
+              <span class="c-scene-option__swatch" data-scene="auto" aria-hidden="true"></span>
+              <span class="c-scene-option__name">跟随时刻</span>
+            </label>
+            <label class="c-scene-option">
+              <input class="u-visually-hidden" type="radio" name="scene" value="dawn">
+              <span class="c-scene-option__swatch" data-scene="dawn" aria-hidden="true"></span>
+              <span class="c-scene-option__name">晨雾</span>
+            </label>
+            <label class="c-scene-option">
+              <input class="u-visually-hidden" type="radio" name="scene" value="day">
+              <span class="c-scene-option__swatch" data-scene="day" aria-hidden="true"></span>
+              <span class="c-scene-option__name">晴昼</span>
+            </label>
+            <label class="c-scene-option">
+              <input class="u-visually-hidden" type="radio" name="scene" value="dusk">
+              <span class="c-scene-option__swatch" data-scene="dusk" aria-hidden="true"></span>
+              <span class="c-scene-option__name">暮色</span>
+            </label>
+            <label class="c-scene-option">
+              <input class="u-visually-hidden" type="radio" name="scene" value="night">
+              <span class="c-scene-option__swatch" data-scene="night" aria-hidden="true"></span>
+              <span class="c-scene-option__name">夜航</span>
+            </label>
+            <label class="c-scene-option" data-custom-option>
+              <input class="u-visually-hidden" type="radio" name="scene" value="custom">
+              <span class="c-scene-option__swatch" data-scene="custom" aria-hidden="true"></span>
+              <span class="c-scene-option__name">自定义图片</span>
+            </label>
+          </div>
+
+          <div class="c-inline-field">
+            <label class="u-visually-hidden" for="custom-image">自定义背景图片地址</label>
+            <input class="c-input" id="custom-image" type="url" inputmode="url" placeholder="https://example.com/wallpaper.jpg" spellcheck="false">
+            <button class="c-button c-button--ghost" type="button" id="apply-image">应用</button>
+          </div>
+
+          <div class="c-field__meta">
+            <p class="c-field__hint" id="image-hint">粘贴 JPG、PNG、WebP 等图片直链，点击应用即可使用。</p>
+            <button class="c-button c-button--danger-outline c-button--compact" type="button" id="clear-image" hidden>移除图片</button>
+          </div>
+        </section>
+
+        <section class="c-field">
+          <h3 class="c-field__title">显示</h3>
+          <label class="c-switch">
+            <span class="c-switch__label">农历日期</span>
+            <input class="u-visually-hidden" type="checkbox" id="toggle-lunar">
+            <span class="c-switch__track" aria-hidden="true"><span class="c-switch__thumb"></span></span>
+          </label>
+          <label class="c-switch">
+            <span class="c-switch__label">每日金句</span>
+            <input class="u-visually-hidden" type="checkbox" id="toggle-quote">
+            <span class="c-switch__track" aria-hidden="true"><span class="c-switch__thumb"></span></span>
+          </label>
+        </section>
+      </div>
+
+      <footer class="c-drawer__footer">
+        <button class="c-button c-button--danger-outline" type="button" id="reset-settings">恢复默认设置</button>
+        <p class="c-drawer__note">所有偏好、捷径与便笺都只保存在这台设备的浏览器中。</p>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="c-dialog" id="shortcut-dialog" aria-labelledby="shortcut-dialog-title">
+    <form class="c-dialog__form" id="shortcut-form" novalidate>
+      <header class="c-dialog__header">
+        <h2 class="c-dialog__title" id="shortcut-dialog-title">添加快捷方式</h2>
+        <button class="c-icon-button" type="button" data-close-shortcut aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="c-dialog__content">
+        <div class="c-field">
+          <label class="c-label" for="shortcut-title">名称</label>
+          <input class="c-input" id="shortcut-title" name="title" type="text" maxlength="16" autocomplete="off" placeholder="例如：GitHub">
+        </div>
+        <div class="c-field">
+          <label class="c-label" for="shortcut-url">网址</label>
+          <input class="c-input" id="shortcut-url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="github.com">
+        </div>
+        <div class="c-field">
+          <div class="c-field__meta">
+            <label class="c-label" for="shortcut-icon">图标</label>
+            <button class="c-button c-button--ghost c-button--compact" type="button" data-use-favicon>使用 favicon</button>
+          </div>
+          <input class="c-input" id="shortcut-icon" name="icon" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="留空自动获取网站 favicon.ico">
+          <p class="c-field__hint">也可以填入手动指定的图片地址。</p>
+        </div>
+        <p class="c-field__error" id="shortcut-error" role="alert" hidden></p>
+      </div>
+
+      <footer class="c-dialog__footer">
+        <button class="c-button c-button--quiet" type="button" data-close-shortcut>取消</button>
+        <button class="c-button c-button--primary" type="submit">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <aside class="c-notes" id="notes-panel" popover aria-labelledby="notes-title">
+    <header class="c-notes__header">
+      <h2 class="c-notes__title" id="notes-title">便笺</h2>
+      <div class="c-notes__actions">
+        <button class="c-button c-button--danger-outline c-button--compact" type="button" id="clear-note">清空</button>
+        <button class="c-icon-button c-icon-button--small" type="button" popovertarget="notes-panel" popovertargetaction="hide" aria-label="关闭便笺">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <label class="u-visually-hidden" for="note-input">便笺内容</label>
+    <textarea class="c-notes__input" id="note-input" maxlength="5000" placeholder="写点什么，自动保存在本机……"></textarea>
+
+    <footer class="c-notes__footer">
+      <span id="note-status" aria-live="polite">仅保存在本机</span>
+    </footer>
+  </aside>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

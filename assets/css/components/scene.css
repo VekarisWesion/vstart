@@ -1,0 +1,70 @@
+@layer components {
+  .c-scene {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-scene);
+    overflow: hidden;
+    background-color: var(--backdrop-base);
+    pointer-events: none;
+  }
+
+  .c-scene__photo {
+    position: absolute;
+    inset: 0;
+    background-image: var(--scene-photo);
+    background-position: center;
+    background-size: cover;
+    opacity: 0;
+    transform: scale(1.02);
+    transition: opacity var(--duration-slow) var(--ease-soft);
+  }
+
+  [data-scene="custom"] .c-scene__photo {
+    opacity: 1;
+  }
+
+  .c-scene__wash {
+    position: absolute;
+    inset: -18%;
+    background-image:
+      radial-gradient(58% 52% at 18% 20%, var(--glow-a), transparent 72%),
+      radial-gradient(48% 48% at 84% 16%, var(--glow-b), transparent 72%),
+      radial-gradient(66% 58% at 58% 92%, var(--glow-c), transparent 74%);
+    animation: scene-drift 46s var(--ease-soft) infinite alternate;
+    will-change: transform;
+  }
+
+  .c-scene__veil {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(120% 92% at 50% 42%, transparent 42%, var(--color-shadow) 100%);
+    opacity: 0.55;
+  }
+
+  [data-scene="custom"] .c-scene__veil {
+    background-image: linear-gradient(
+      180deg,
+      oklch(14% 0.02 260 / 0.5),
+      oklch(12% 0.02 260 / 0.68)
+    );
+    opacity: 1;
+  }
+
+  .c-scene__grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.28;
+    mix-blend-mode: soft-light;
+  }
+
+  @keyframes scene-drift {
+    from {
+      transform: translate3d(-1.5%, -1%, 0) scale(1.02);
+    }
+
+    to {
+      transform: translate3d(1.5%, 1.5%, 0) scale(1.06);
+    }
+  }
+}

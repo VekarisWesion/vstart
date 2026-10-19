@@ -1,0 +1,35 @@
+@layer layout {
+  .o-shell {
+    position: relative;
+    z-index: var(--z-content);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100svh;
+    padding-block: max(var(--space-sm), env(safe-area-inset-top)) max(var(--space-lg), env(safe-area-inset-bottom));
+    padding-inline:
+      max(clamp(var(--space-md), 4vw, var(--space-2xl)), env(safe-area-inset-left))
+      max(clamp(var(--space-md), 4vw, var(--space-2xl)), env(safe-area-inset-right));
+  }
+
+  .o-hero {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: clamp(var(--space-xl), 7vh, var(--space-3xl));
+    inline-size: 100%;
+    padding-block: var(--space-2xl);
+  }
+
+  .o-hero__intro {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-sm);
+  }
+
+  .o-hero__tools {
+    display: grid;
+    justify-items: center;
+    gap: clamp(var(--space-lg), 4vh, var(--space-2xl));
+    inline-size: 100%;
+  }
+}

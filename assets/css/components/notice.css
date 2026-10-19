@@ -1,0 +1,18 @@
+@layer components {
+  .c-notice {
+    position: fixed;
+    inset-block-start: var(--space-lg);
+    inset-inline: 50%;
+    z-index: var(--z-toast);
+    max-inline-size: calc(100vw - 2rem);
+    padding: var(--space-sm) var(--space-lg);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background-color: var(--color-panel-solid);
+    box-shadow: var(--shadow-md);
+    font-size: var(--step--1);
+    color: var(--color-ink);
+    text-align: center;
+    translate: -50% 0;
+  }
+}

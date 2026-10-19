@@ -1,0 +1,47 @@
+@layer overrides {
+  .is-ready .c-topbar {
+    animation: enter-down 620ms var(--ease-out) both;
+  }
+
+  .is-ready .o-hero__intro {
+    animation: enter-up 700ms var(--ease-out) 80ms both;
+  }
+
+  .is-ready .c-search {
+    animation: enter-up 700ms var(--ease-out) 180ms both;
+  }
+
+  .is-ready .c-shortcuts {
+    animation: enter-up 700ms var(--ease-out) 260ms both;
+  }
+
+  .is-ready .c-footer {
+    animation: enter-up 700ms var(--ease-out) 340ms both;
+  }
+
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes enter-down {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

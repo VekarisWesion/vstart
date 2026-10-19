@@ -1,0 +1,174 @@
+@layer components {
+  .c-search {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    inline-size: 100%;
+    max-inline-size: 40rem;
+    min-block-size: 3.75rem;
+    padding-inline: var(--space-xs);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-full);
+    background-color: var(--color-glass);
+    box-shadow:
+      var(--shadow-sm),
+      0 18px 50px -28px var(--color-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+    transition:
+      background-color var(--duration-base) var(--ease-soft),
+      border-color var(--duration-base) var(--ease-soft),
+      box-shadow var(--duration-base) var(--ease-soft);
+  }
+
+  .c-search:focus-within {
+    border-color: color-mix(in oklch, var(--color-accent) 45%, transparent);
+    background-color: var(--color-glass-strong);
+    box-shadow:
+      0 0 0 4px var(--color-accent-soft),
+      0 22px 60px -30px var(--color-shadow);
+  }
+
+  .c-search__engine {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-inline-end: var(--space-xs);
+    border-inline-end: 1px solid var(--color-line);
+    flex-shrink: 0;
+  }
+
+  .c-search__engine-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.4rem 0.45rem 0.4rem 0.7rem;
+    border-radius: var(--radius-full);
+    color: var(--color-ink-soft);
+    transition:
+      background-color var(--duration-fast) var(--ease-soft),
+      color var(--duration-fast) var(--ease-soft);
+  }
+
+  .c-search__engine-button:hover {
+    background-color: var(--color-field);
+    color: var(--color-ink);
+  }
+
+  .c-search__engine-mark {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .c-search__chevron {
+    opacity: 0.55;
+  }
+
+  .c-search__engine-menu {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-sm));
+    inset-inline-start: 0;
+    z-index: var(--z-menu);
+    min-inline-size: 11.5rem;
+  }
+
+  .c-search__input {
+    flex: 1;
+    min-inline-size: 0;
+    padding-inline: var(--space-sm);
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font-size: var(--step-0);
+    letter-spacing: 0.01em;
+  }
+
+  .c-search__input::placeholder {
+    color: var(--color-ink-faint);
+    opacity: 1;
+  }
+
+  .c-search__input::-webkit-search-cancel-button,
+  .c-search__input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .c-search__input:focus-visible {
+    outline: none;
+  }
+
+  .c-search__hint {
+    display: none;
+    place-items: center;
+    min-inline-size: 1.6rem;
+    block-size: 1.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-field);
+    font-size: var(--step--2);
+    color: var(--color-ink-faint);
+    line-height: 1;
+  }
+
+  .c-search__submit {
+    display: grid;
+    place-items: center;
+    inline-size: 2.7rem;
+    block-size: 2.7rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    flex-shrink: 0;
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-soft),
+      opacity var(--duration-fast) var(--ease-soft);
+  }
+
+  .c-search__submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -10px var(--color-shadow);
+  }
+
+  .c-search__submit:active {
+    transform: translateY(0);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .c-search__hint {
+      display: grid;
+    }
+  }
+
+  @media (width <= 30rem) {
+    .c-search {
+      min-block-size: 3.4rem;
+    }
+
+    .c-search__engine {
+      padding-inline-end: var(--space-2xs);
+    }
+
+    .c-search__engine-button {
+      padding-inline: 0.6rem 0.35rem;
+    }
+
+    .c-search__engine-mark {
+      font-size: var(--step--2);
+    }
+
+    .c-search__input {
+      padding-inline: var(--space-xs);
+      font-size: var(--step--1);
+    }
+
+    .c-search__submit {
+      inline-size: 2.4rem;
+      block-size: 2.4rem;
+    }
+  }
+}

@@ -1,0 +1,309 @@
+@layer components {
+  .c-dock {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    inline-size: 100%;
+  }
+
+  .c-dock__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.4rem;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: transparent;
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    letter-spacing: 0.14em;
+    color: var(--color-ink-soft);
+    transition:
+      background-color var(--duration-fast) var(--ease-soft),
+      color var(--duration-fast) var(--ease-soft);
+  }
+
+  .c-dock__toggle:hover {
+    background-color: var(--color-glass);
+    color: var(--color-ink);
+  }
+
+  .c-dock__chevron {
+    opacity: 0.65;
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-soft);
+  }
+
+  .c-dock.is-hovering .c-dock__chevron,
+  .c-dock.is-open .c-dock__chevron {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  .c-dock__panel {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    z-index: var(--z-menu);
+    inline-size: 100%;
+    max-block-size: min(60vh, 22rem);
+    padding-block-start: var(--space-sm);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -4px, 0);
+    transition:
+      opacity 160ms var(--ease-soft),
+      transform 220ms var(--ease-out),
+      visibility 0s linear 220ms;
+  }
+
+  .c-dock__panel::-webkit-scrollbar {
+    display: none;
+    inline-size: 0;
+    block-size: 0;
+  }
+
+  .c-dock.is-hovering .c-dock__panel,
+  .c-dock.is-open .c-dock__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .c-shortcuts__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem 0.95rem;
+    inline-size: 100%;
+    max-inline-size: 46rem;
+    margin-inline: auto;
+  }
+
+  .c-shortcut {
+    position: relative;
+    inline-size: 4.6rem;
+  }
+
+  .c-shortcut__link {
+    display: grid;
+    justify-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.25rem;
+    border-radius: var(--radius-md);
+  }
+
+  .c-shortcut__icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    overflow: hidden;
+    border: 1px solid oklch(from var(--link-tint) l c h / 0.42);
+    border-radius: 1rem;
+    background-color: var(--color-glass-strong);
+    background-image: linear-gradient(
+      155deg,
+      oklch(from var(--link-tint) l c h / 0.3),
+      oklch(from var(--link-tint) l c h / 0.15)
+    );
+    box-shadow: var(--shadow-sm);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: var(--step-1);
+    font-weight: 500;
+    color: var(--color-ink);
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-soft),
+      border-color var(--duration-base) var(--ease-soft);
+  }
+
+  .c-shortcut__letter {
+    transition: opacity var(--duration-fast) var(--ease-soft);
+  }
+
+  .c-shortcut__favicon {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 1.6rem;
+    block-size: 1.6rem;
+    object-fit: contain;
+    opacity: 0;
+    filter: drop-shadow(0 1px 1px oklch(0% 0 0 / 0.14));
+    translate: -50% -50%;
+    transition: opacity var(--duration-base) var(--ease-soft);
+  }
+
+  .c-shortcut__icon.has-favicon .c-shortcut__letter {
+    opacity: 0;
+  }
+
+  .c-shortcut__icon.has-favicon .c-shortcut__favicon {
+    opacity: 1;
+  }
+
+  .c-shortcut__link:hover .c-shortcut__icon {
+    transform: translateY(-2px);
+    border-color: oklch(from var(--link-tint) l c h / 0.68);
+    box-shadow: var(--shadow-md);
+  }
+
+  .c-shortcut__label {
+    max-inline-size: 100%;
+    overflow: hidden;
+    font-size: var(--step--1);
+    color: var(--color-ink-soft);
+    letter-spacing: 0.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color var(--duration-fast) var(--ease-soft);
+  }
+
+  .c-shortcut__link:hover .c-shortcut__label {
+    color: var(--color-ink);
+  }
+
+  .c-shortcut__add {
+    display: grid;
+    justify-items: center;
+    gap: 0.45rem;
+    inline-size: 100%;
+    padding: 0.35rem 0.25rem;
+    border-radius: var(--radius-md);
+    color: var(--color-ink-faint);
+  }
+
+  .c-shortcut__add-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    border: 1px dashed var(--color-line-strong);
+    border-radius: 1rem;
+    background-color: color-mix(in oklch, var(--color-glass) 55%, transparent);
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-soft),
+      color var(--duration-base) var(--ease-soft);
+  }
+
+  .c-shortcut__add:hover .c-shortcut__add-icon {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .c-shortcut__add-label {
+    font-size: var(--step--1);
+    letter-spacing: 0.02em;
+  }
+
+  .c-shortcut__more {
+    position: absolute;
+    inset-block-start: -0.1rem;
+    inset-inline-end: 0.35rem;
+    display: grid;
+    place-items: center;
+    inline-size: 1.3rem;
+    block-size: 1.3rem;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background-color: var(--color-panel-solid);
+    color: var(--color-ink-soft);
+    opacity: 0;
+    transform: translateY(-2px);
+    transition:
+      opacity var(--duration-fast) var(--ease-soft),
+      transform var(--duration-fast) var(--ease-soft),
+      color var(--duration-fast) var(--ease-soft);
+  }
+
+  .c-shortcut__more::before {
+    content: "";
+    position: absolute;
+    inset: -0.3rem;
+    border-radius: 50%;
+  }
+
+  .c-shortcut:hover .c-shortcut__more,
+  .c-shortcut:focus-within .c-shortcut__more {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .c-shortcut__more:hover {
+    color: var(--color-ink);
+  }
+
+  .c-shortcut .c-menu {
+    position: fixed;
+    inset: auto;
+    z-index: var(--z-menu);
+    margin: 0;
+  }
+
+  .c-shortcut .c-menu:not(:popover-open) {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .c-shortcut__more {
+      opacity: 0.85;
+      transform: none;
+    }
+
+    .c-dock__panel {
+      position: static;
+      display: none;
+      inline-size: 100%;
+      max-inline-size: none;
+      padding-block-start: var(--space-sm);
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .c-dock.is-open .c-dock__panel {
+      display: block;
+      transform: none;
+    }
+  }
+
+  @media (width <= 30rem) {
+    .c-shortcuts__list {
+      gap: 0.45rem 0.6rem;
+    }
+
+    .c-shortcut {
+      inline-size: 4.05rem;
+    }
+
+    .c-shortcut__icon,
+    .c-shortcut__add-icon {
+      inline-size: 2.95rem;
+      block-size: 2.95rem;
+      border-radius: 0.9rem;
+    }
+
+    .c-shortcut__favicon {
+      inline-size: 1.45rem;
+      block-size: 1.45rem;
+    }
+
+    .c-shortcut__label,
+    .c-shortcut__add-label {
+      font-size: var(--step--2);
+    }
+  }
+}

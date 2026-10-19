@@ -1,0 +1,64 @@
+@layer overrides {
+  @media (max-height: 620px) {
+    .o-hero {
+      gap: var(--space-lg);
+      padding-block: var(--space-md);
+    }
+
+    .o-hero__intro {
+      gap: var(--space-2xs);
+    }
+
+    .o-hero__tools {
+      gap: var(--space-lg);
+    }
+
+    .c-clock {
+      font-size: clamp(3.4rem, 13vh, 6rem);
+    }
+
+    .c-footer {
+      min-block-size: 3.75rem;
+      padding-block-start: var(--space-xs);
+    }
+
+    .c-quote-card {
+      gap: 2px;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .c-quote-card__text {
+      font-size: var(--step--1);
+      line-height: 1.5;
+    }
+  }
+
+  @media (max-height: 600px) {
+    .o-hero {
+      gap: var(--space-md);
+      padding-block: var(--space-sm);
+    }
+
+    .o-hero__tools {
+      gap: var(--space-md);
+    }
+
+    .c-greeting {
+      display: none;
+    }
+
+    .c-clock {
+      font-size: clamp(3rem, 12vh, 5rem);
+    }
+
+    .c-shortcuts__list {
+      gap: 0.35rem 0.85rem;
+    }
+
+    .c-shortcut__icon,
+    .c-shortcut__add-icon {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+    }
+  }
+}

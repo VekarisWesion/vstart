@@ -1,0 +1,152 @@
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* 字体 */
+    --font-sans: "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui,
+      -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
+      "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC",
+      "Source Han Serif SC", "Source Han Serif CN", "STSong", "SimSun", Georgia,
+      "Times New Roman", serif;
+
+    /* 字阶 */
+    --step--2: clamp(0.7rem, 0.68rem + 0.1vw, 0.75rem);
+    --step--1: clamp(0.79rem, 0.76rem + 0.15vw, 0.87rem);
+    --step-0: clamp(0.95rem, 0.91rem + 0.2vw, 1.05rem);
+    --step-1: clamp(1.08rem, 1.02rem + 0.3vw, 1.24rem);
+    --step-2: clamp(1.24rem, 1.14rem + 0.5vw, 1.5rem);
+    --step-3: clamp(1.45rem, 1.3rem + 0.75vw, 1.85rem);
+    --step-4: clamp(1.75rem, 1.5rem + 1.25vw, 2.4rem);
+    --step-5: clamp(4.6rem, 13vw, 9.5rem);
+
+    /* 间距（8pt 栅格） */
+    --space-3xs: 0.25rem;
+    --space-2xs: 0.375rem;
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+
+    /* 圆角 */
+    --radius-xs: 0.375rem;
+    --radius-sm: 0.625rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-xl: 1.75rem;
+    --radius-full: 999px;
+
+    /* 动效 */
+    --duration-fast: 150ms;
+    --duration-base: 240ms;
+    --duration-slow: 420ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* 层级 */
+    --z-scene: 0;
+    --z-content: 1;
+    --z-menu: 30;
+    --z-toast: 200;
+
+    /* 语义色：浅色场景默认值 */
+    --color-accent: oklch(50% 0.13 132);
+    --color-accent-soft: oklch(50% 0.13 132 / 0.14);
+    --color-on-accent: oklch(98% 0.01 130);
+    --color-danger: oklch(50% 0.17 27);
+    --color-danger-soft: oklch(50% 0.17 27 / 0.1);
+
+    --color-ink: oklch(24% 0.015 260);
+    --color-ink-soft: oklch(40% 0.015 260);
+    --color-ink-faint: oklch(48% 0.015 260);
+    --color-glass: oklch(100% 0 0 / 0.4);
+    --color-glass-strong: oklch(100% 0 0 / 0.6);
+    --color-line: oklch(24% 0.02 260 / 0.09);
+    --color-line-strong: oklch(24% 0.02 260 / 0.16);
+    --color-panel: oklch(99% 0.004 90 / 0.8);
+    --color-panel-solid: oklch(98% 0.005 90 / 0.97);
+    --color-surface-solid: oklch(98% 0.005 90);
+    --color-menu: oklch(98% 0.005 90);
+    --color-field: oklch(100% 0 0 / 0.55);
+    --color-shadow: oklch(24% 0.03 260 / 0.14);
+
+    --shadow-sm: 0 1px 2px oklch(24% 0.03 260 / 0.06);
+    --shadow-md: 0 12px 32px -16px oklch(24% 0.03 260 / 0.24);
+    --shadow-lg: 0 28px 70px -28px oklch(24% 0.03 260 / 0.32);
+
+    /* 场景默认值（晴昼） */
+    --backdrop-base: oklch(96% 0.012 210);
+    --glow-a: oklch(89% 0.05 220 / 0.85);
+    --glow-b: oklch(93% 0.045 140 / 0.75);
+    --glow-c: oklch(95% 0.035 80 / 0.8);
+    --scene-photo: none;
+
+    /* 场景预览色 */
+    --preview-dawn: oklch(90% 0.05 30);
+    --preview-day: oklch(90% 0.04 190);
+    --preview-dusk: oklch(88% 0.07 60);
+    --preview-night: oklch(30% 0.04 265);
+  }
+
+  /* 晨雾 */
+  [data-scene="dawn"] {
+    --backdrop-base: oklch(95% 0.018 70);
+    --glow-a: oklch(88% 0.065 30 / 0.85);
+    --glow-b: oklch(89% 0.045 290 / 0.7);
+    --glow-c: oklch(93% 0.035 190 / 0.8);
+  }
+
+  /* 晴昼 */
+  [data-scene="day"] {
+    --backdrop-base: oklch(96% 0.012 210);
+    --glow-a: oklch(89% 0.05 220 / 0.85);
+    --glow-b: oklch(93% 0.045 140 / 0.75);
+    --glow-c: oklch(95% 0.035 80 / 0.8);
+  }
+
+  /* 暮色 */
+  [data-scene="dusk"] {
+    --backdrop-base: oklch(94% 0.022 55);
+    --glow-a: oklch(85% 0.08 30 / 0.8);
+    --glow-b: oklch(88% 0.075 75 / 0.7);
+    --glow-c: oklch(86% 0.045 310 / 0.6);
+  }
+
+  /* 夜航与自定义图片共用深色语义 */
+  [data-scene="night"],
+  [data-scene="custom"] {
+    color-scheme: dark;
+
+    --backdrop-base: oklch(22% 0.025 265);
+    --glow-a: oklch(34% 0.06 270 / 0.8);
+    --glow-b: oklch(28% 0.045 210 / 0.8);
+    --glow-c: oklch(38% 0.03 80 / 0.35);
+
+    --color-accent: oklch(84% 0.16 128);
+    --color-accent-soft: oklch(84% 0.16 128 / 0.16);
+    --color-on-accent: oklch(24% 0.03 130);
+    --color-danger: oklch(72% 0.13 27);
+    --color-danger-soft: oklch(72% 0.13 27 / 0.12);
+
+    --color-ink: oklch(94% 0.008 250);
+    --color-ink-soft: oklch(80% 0.012 250);
+    --color-ink-faint: oklch(70% 0.014 250);
+    --color-glass: oklch(100% 0 0 / 0.06);
+    --color-glass-strong: oklch(100% 0 0 / 0.1);
+    --color-line: oklch(100% 0 0 / 0.12);
+    --color-line-strong: oklch(100% 0 0 / 0.2);
+    --color-panel: oklch(25% 0.02 260 / 0.82);
+    --color-panel-solid: oklch(23% 0.02 260 / 0.97);
+    --color-surface-solid: oklch(23% 0.02 260);
+    --color-menu: oklch(23% 0.02 260);
+    --color-field: oklch(100% 0 0 / 0.07);
+    --color-shadow: oklch(0% 0 0 / 0.5);
+
+    --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.24);
+    --shadow-md: 0 12px 32px -16px oklch(0% 0 0 / 0.55);
+    --shadow-lg: 0 28px 70px -28px oklch(0% 0 0 / 0.65);
+  }
+}

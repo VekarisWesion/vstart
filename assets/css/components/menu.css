@@ -1,0 +1,86 @@
+@layer components {
+  .c-menu {
+    display: grid;
+    gap: 2px;
+    min-inline-size: 7rem;
+    padding: var(--space-3xs);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background-color: var(--color-menu);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -4px, 0) scale(0.985);
+    transform-origin: top center;
+    pointer-events: none;
+    transition:
+      opacity 150ms var(--ease-soft),
+      transform 180ms var(--ease-out),
+      visibility 0s linear 180ms;
+  }
+
+  .c-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0) scale(1);
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .c-menu.is-above {
+    transform-origin: bottom center;
+  }
+
+  .c-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    inline-size: 100%;
+    padding: 0.55rem 0.65rem;
+    border-radius: var(--radius-xs);
+    font-size: var(--step--1);
+    color: var(--color-ink-soft);
+    text-align: start;
+    transition:
+      background-color var(--duration-fast) var(--ease-soft),
+      color var(--duration-fast) var(--ease-soft);
+  }
+
+  .c-menu__item:hover,
+  .c-menu__item:focus-visible {
+    background-color: var(--color-field);
+    color: var(--color-ink);
+  }
+
+  .c-menu__item[aria-checked="true"] {
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  .c-menu__item--danger:hover,
+  .c-menu__item--danger:focus-visible {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+
+  .c-menu__mark {
+    inline-size: 1.35rem;
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-align: center;
+    color: var(--color-ink);
+  }
+
+  .c-menu__check {
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    margin-inline-start: auto;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    opacity: 0;
+  }
+
+  .c-menu__item[aria-checked="true"] .c-menu__check {
+    opacity: 1;
+  }
+}

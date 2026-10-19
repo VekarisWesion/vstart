@@ -1,0 +1,103 @@
+@layer components {
+  .c-dialog,
+  .c-drawer {
+    padding: 0;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface-solid);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .c-dialog::backdrop,
+  .c-drawer::backdrop {
+    background-color: oklch(14% 0.02 260 / 0.46);
+  }
+
+  .c-dialog {
+    inline-size: min(26rem, calc(100vw - 2rem));
+    max-inline-size: calc(100vw - 2rem);
+    max-block-size: calc(100svh - 2rem);
+    margin: auto;
+    border-radius: var(--radius-lg);
+    overflow: auto;
+  }
+
+  .c-dialog[open] {
+    animation: dialog-in 200ms var(--ease-out);
+    will-change: transform, opacity;
+  }
+
+  .c-dialog[open]::backdrop,
+  .c-drawer[open]::backdrop {
+    animation: backdrop-in 180ms var(--ease-soft);
+  }
+
+  .c-dialog.is-closing {
+    animation: none;
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+    pointer-events: none;
+    transition:
+      opacity 180ms var(--ease-soft),
+      transform 180ms var(--ease-soft);
+  }
+
+  .c-dialog.is-closing::backdrop,
+  .c-drawer.is-closing::backdrop {
+    animation: none;
+    opacity: 0;
+    transition: opacity 180ms var(--ease-soft);
+  }
+
+  .c-dialog__form {
+    display: grid;
+  }
+
+  .c-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-xl) var(--space-md);
+  }
+
+  .c-dialog__title {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    letter-spacing: 0.06em;
+  }
+
+  .c-dialog__content {
+    display: grid;
+    gap: var(--space-md);
+    padding: 0 var(--space-xl) var(--space-lg);
+  }
+
+  .c-dialog__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    padding: 0 var(--space-xl) var(--space-xl);
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+  }
+
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body:has(dialog[open]) .c-scene__wash {
+    animation-play-state: paused;
+  }
+}
